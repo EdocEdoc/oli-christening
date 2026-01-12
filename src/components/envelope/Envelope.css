@@ -1,0 +1,195 @@
+:root {
+  --env-color: #dcdce6;
+  --env-dark: #dcdce6;
+  --bg-color: #dcdce6;
+}
+
+.envelope-scene {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg-color);
+  overflow: hidden;
+}
+
+.viewport {
+  position: relative;
+  width: 360px;
+  height: 240px;
+  perspective: 1000px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.stage-4 .viewport {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  perspective: none;
+}
+
+/* PAPER STYLING */
+.paper {
+  position: absolute;
+  width: 324px;
+  height: 204px;
+  background: white;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+    width 1.2s cubic-bezier(0.4, 0, 0.2, 1),
+    height 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: center;
+}
+
+.paper.stage-2 {
+  transform: translateY(-80px);
+}
+.paper.stage-4 {
+  width: 100vw;
+  height: 100vh;
+  transform: translateY(0);
+  z-index: 100;
+}
+
+.paper-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.paper .letter-only,
+.paper .full-page {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.paper .letter-only {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transform: scale(1);
+}
+
+.paper .full-page {
+  opacity: 0;
+  transform: scale(0.98);
+  pointer-events: none;
+}
+
+.paper .paper-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(100px);
+  opacity: 1;
+  transition: opacity 1.2s ease;
+  z-index: 999;
+  pointer-events: none;
+}
+
+.stage-4 .paper .letter-only {
+  opacity: 0;
+  transform: scale(0.94);
+  pointer-events: none;
+}
+
+.stage-4 .paper .full-page {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.stage-4 .paper .paper-overlay {
+  opacity: 0;
+}
+
+/* ENVELOPE PARTS */
+.env-part {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("../../assets/paper-bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-blend-mode: multiply;
+  box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.35);
+  outline: 1px solid rgba(255, 255, 255, 0.25);
+  transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.8s;
+}
+
+.back-square {
+  background-color: #e8b6cf;
+  z-index: 0;
+}
+
+.top-flap {
+  background-color: #efc2d6;
+  clip-path: polygon(0 0, 50% 55%, 100% 0);
+  transform-origin: top;
+  z-index: 30;
+  transition: transform 0.6s ease, z-index 0s 0.3s;
+}
+
+.stage-1 .top-flap,
+.stage-2 .top-flap,
+.stage-3 .top-flap,
+.stage-4 .top-flap {
+  transform: rotateX(180deg);
+  z-index: 5;
+}
+
+.left-part {
+  position: absolute;
+  inset: 0;
+  background-color: #f2cddf;
+  clip-path: polygon(0 0, 70% 65%, 0 100%);
+  z-index: 20;
+}
+
+.right-part {
+  position: absolute;
+  inset: 0;
+  background-color: #f6d8e7;
+  clip-path: polygon(100% 0, 100% 100%, 30% 65%);
+  z-index: 20;
+}
+
+.bottom-part {
+  position: absolute;
+  inset: 0;
+  background-color: #e8b6cf;
+  clip-path: polygon(0 100%, 50% 25%, 100% 100%);
+  z-index: 25;
+}
+
+.envelope-stamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 150px;
+  height: auto;
+  z-index: 35;
+  transform: translate(-50%, -50%) rotate(-6deg);
+}
+
+.stage-3 .env-part,
+.stage-3 .shadow,
+.stage-3 .envelope-stamp,
+.stage-4 .env-part,
+.stage-4 .shadow,
+.stage-4 .envelope-stamp {
+  transform: translateY(120vh);
+  opacity: 0;
+}

@@ -51,3 +51,13 @@ h6 {
 .font-script {
   font-family: "Great Vibes", cursive !important;
 }
+
+/* Hide scrollbar but keep functionality */
+.overflow-y-auto::-webkit-scrollbar {
+  display: none;
+}
+
+.overflow-y-auto {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}

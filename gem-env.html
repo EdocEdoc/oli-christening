@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6-Part Layered Envelope</title>
+    <style>
+        :root {
+            --env-color: #6d69a1;
+            --env-dark: #5a568d;
+            --bg-color: #dcdce6;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            background-color: var(--bg-color);
+            display: flex; justify-content: center; align-items: center;
+            font-family: 'Arial Black', sans-serif;
+        }
+
+        .viewport {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        /* 1. THE PAPER (The Content) */
+        .paper {
+            position: absolute;
+            width: 270px;
+            height: 170px;
+            background: white;
+            z-index: 10; /* Sandwiched: above back(0), below front(20) */
+            display: flex; justify-content: center; align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transform: translateY(0);
+            transition: 
+                transform 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+                width 1.2s cubic-bezier(0.4, 0, 0.2, 1),
+                height 1.2s cubic-bezier(0.4, 0, 0.2, 1),
+                z-index 0.1s;
+        }
+
+        .paper h1 {
+            font-size: 3rem;
+            color: var(--env-dark);
+            margin: 0;
+            transition: transform 1.2s;
+        }
+
+        /* THE ENVELOPE PARTS */
+        .env-part {
+            position: absolute;
+            transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.8s;
+        }
+
+        /* 5. BACK SQUARE */
+        .back-square {
+            inset: 0;
+            background-color: var(--env-color);
+            z-index: 0;
+        }
+
+        /* 2. TOP FLAP */
+        .top-flap {
+            top: 0; left: 0;
+            width: 0; height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 110px solid var(--env-dark);
+            transform-origin: top;
+            z-index: 30;
+            transition: transform 0.6s ease, z-index 0s 0.3s; /* Z-index drops mid-animation */
+        }
+
+        /* 3. LEFT TRIANGLE */
+        .left-part {
+            top: 0; left: 0;
+            border-left: 150px solid var(--env-color);
+            border-top: 100px solid transparent;
+            border-bottom: 100px solid transparent;
+            z-index: 20;
+        }
+
+        /* 4. RIGHT TRIANGLE */
+        .right-part {
+            top: 0; right: 0;
+            border-right: 150px solid var(--env-color);
+            border-top: 100px solid transparent;
+            border-bottom: 100px solid transparent;
+            z-index: 20;
+        }
+
+        /* 6. BOTTOM TRIANGLE */
+        .bottom-part {
+            bottom: 0; left: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-bottom: 110px solid #7d79b3;
+            z-index: 20;
+        }
+
+        .shadow {
+            position: absolute;
+            bottom: -50px; left: 50%;
+            transform: translateX(-50%);
+            width: 200px; height: 15px;
+            background: rgba(0,0,0,0.1);
+            border-radius: 50%;
+            transition: opacity 0.5s;
+        }
+
+        /* --- ANIMATION STAGES --- */
+
+        /* Part 2 Opens and drops Z-index to 5 (Behind Paper) */
+        .stage-1 .top-flap {
+            transform: rotateX(180deg);
+            z-index: 5;
+        }
+
+        /* Paper reveals up a little */
+        .stage-2 .paper {
+            transform: translateY(-80px);
+        }
+
+        /* Whole envelope goes down */
+        .stage-3 .env-part, .stage-3 .shadow {
+            transform: translateY(120vh);
+            opacity: 0;
+        }
+        
+        /* Paper centers itself after envelope drops */
+        .stage-3 .paper {
+            transform: translateY(0);
+        }
+
+        /* Final Zoom */
+        .stage-4 .paper {
+            width: 100vw;
+            height: 100vh;
+            z-index: 100;
+        }
+        .stage-4 .paper h1 {
+            transform: scale(6);
+        }
+
+    </style>
+</head>
+<body onclick="startSequence()">
+
+    <div class="viewport">
+        <div class="env-part back-square"></div>
+
+        <div class="paper">
+            <h1>HI</h1>
+        </div>
+
+        <div class="env-part top-flap"></div>
+        <div class="env-part left-part"></div>
+        <div class="env-part right-part"></div>
+        <div class="env-part bottom-part"></div>
+
+        <div class="shadow"></div>
+    </div>
+
+    <script>
+        function startSequence() {
+            const b = document.body;
+            if (b.className.includes('stage')) return;
+
+            // 1. Top flap opens, z-index changes to 5 (behind paper)
+            b.classList.add('stage-1');
+
+            // 2. Paper goes up a little
+            setTimeout(() => b.classList.add('stage-2'), 800);
+
+            // Pause... then 3. Whole envelope goes down
+            setTimeout(() => b.classList.add('stage-3'), 2000);
+
+            // Pause... then 4. Zoom in paper full
+            setTimeout(() => b.classList.add('stage-4'), 3500);
+        }
+    </script>
+</body>
+</html>
